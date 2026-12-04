@@ -1,0 +1,560 @@
+<title>Bici y Código</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Silkscreen&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a living pixel-art dusk over a Barcelona rooftop opens the page,
+   then a calm editorial column (services, hours, code, lab, contact) in the
+   same night palette. One deliberate look: Barcelona at the blue hour. */
+:root {
+  --night: #11152b;
+  --night-2: #181c38;
+  --line: #2b2f52;
+  --dusk: #2c2752;
+  --plum: #5d3b6f;
+  --peach: #e9a07c;
+  --amber: #f3c56c;
+  --cream: #f2eadb;
+  --muted: #a7a2bd;
+  --teal: #6fc2c0;
+  --rose: #e07a7a;
+  --f-display: "Jersey 10", "Silkscreen", "Courier New", monospace;
+  --f-label: "Silkscreen", "Courier New", monospace;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--night); color: var(--cream); font-family: var(--f-body); font-size: 16px; line-height: 1.6; }
+a { color: inherit; }
+::selection { background: var(--amber); color: var(--night); }
+
+/* ---------------- top nav */
+.topnav {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(17,21,43,.92); border-bottom: 1px solid var(--line); backdrop-filter: blur(4px);
+  padding-block: 9px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.topnav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.topnav .brand { font-family: var(--f-label); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--cream); }
+.topnav .brand b { color: var(--peach); font-weight: 400; }
+.topnav .navlinks { display: flex; gap: 8px; }
+.topnav .btn { padding: 8px 13px; font-size: 11px; }
+
+/* ---------------- hero */
+.hero { position: relative; background: var(--night); overflow: hidden; }
+#scene { display: block; width: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+.hero-text {
+  position: absolute; top: 0; left: 0; right: 0;
+  padding-block: clamp(20px, 4vw, 48px) 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+.eyebrow { font-family: var(--f-label); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); margin: 0; }
+h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(64px, 12vw, 148px); line-height: .82; margin: 10px 0 0; letter-spacing: .01em; text-wrap: balance; text-shadow: 0 4px 0 rgba(10,12,28,.55); }
+h1 span { color: var(--peach); }
+.hero-sub { max-width: 36ch; margin: 14px 0 0; color: var(--cream); font-size: clamp(15px, 1.6vw, 18px); text-shadow: 0 2px 0 rgba(10,12,28,.6); }
+
+/* ---------------- sections */
+main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { padding-block: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); }
+section:first-child { border-top: 0; }
+.sec-head { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: baseline; margin-bottom: 36px; }
+.sec-head .eyebrow { color: var(--muted); }
+h2 { font-family: var(--f-display); font-weight: 400; font-size: clamp(40px, 5.4vw, 64px); line-height: .9; margin: 0; text-wrap: balance; }
+.lead { color: var(--muted); max-width: 60ch; margin: 12px 0 0; }
+
+.cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.btn {
+  font-family: var(--f-label); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+  padding: 12px 16px; color: var(--night); background: var(--amber);
+  box-shadow: inset -3px -3px 0 rgba(0,0,0,.22), inset 3px 3px 0 rgba(255,255,255,.35); cursor: pointer; border: 0;
+}
+.btn.ghost { background: rgba(17,21,43,.72); color: var(--cream); box-shadow: inset 0 0 0 2px var(--cream); }
+.btn:hover { transform: translate(-1px, -1px); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+/* services */
+.services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.svc { background: var(--night); padding: 28px; display: grid; grid-template-columns: 48px 1fr; gap: 18px; }
+.svc canvas { width: 48px; height: 48px; image-rendering: pixelated; }
+.svc h3 { font-family: var(--f-label); font-size: 14px; font-weight: 400; letter-spacing: .06em; margin: 0 0 6px; color: var(--cream); }
+.svc p { margin: 0; color: var(--muted); font-size: 15px; }
+.svc .tags { margin-top: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-family: var(--f-code); font-size: 12px; color: var(--teal); border: 1px solid #2f4b5c; padding: 1px 7px; }
+
+/* hours */
+.hours { display: grid; gap: 14px; }
+.hrow { display: grid; grid-template-columns: 150px 1fr 64px; gap: 14px; align-items: center; }
+.hname { font-family: var(--f-label); font-size: 12px; letter-spacing: .06em; }
+.hname small { display: block; font-family: var(--f-body); letter-spacing: 0; font-size: 12px; color: var(--muted); }
+.cells { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 3px; position: relative; }
+.cells i { height: 18px; background: var(--night-2); display: block; }
+.cells i.on { background: var(--plum); }
+.cells i.on.me { background: var(--amber); }
+.cells i.on.both { background: var(--peach); }
+.cells .now { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--cream); }
+.htime { font-family: var(--f-code); font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+.hscale { display: grid; grid-template-columns: 150px 1fr 64px; gap: 14px; font-family: var(--f-code); font-size: 11px; color: var(--muted); }
+.hscale div { display: flex; justify-content: space-between; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 18px; }
+.legend b { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+
+/* code */
+.term { background: #0b0e1f; border: 2px solid var(--line); box-shadow: 6px 6px 0 #070914; }
+.term-bar { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-bottom: 2px solid var(--line); font-family: var(--f-label); font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+.term-bar i { width: 9px; height: 9px; display: block; background: var(--line); }
+.term-bar i:nth-child(1) { background: var(--rose); } .term-bar i:nth-child(2) { background: var(--amber); } .term-bar i:nth-child(3) { background: var(--teal); }
+.term-bar span { margin-left: 8px; }
+pre { margin: 0; padding: 20px 22px; overflow-x: auto; font-family: var(--f-code); font-size: 14px; line-height: 1.7; color: #cfd3ea; }
+.k { color: var(--peach); } .t { color: var(--teal); } .c { color: #6c6f93; } .n { color: var(--amber); }
+.codegrid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.codegrid p { color: var(--muted); margin: 0 0 12px; }
+.codegrid p b { color: var(--cream); font-weight: 500; }
+
+/* lab */
+.lab { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.proj { display: flex; flex-direction: column; gap: 14px; }
+.proj canvas { width: 100%; aspect-ratio: 16 / 9; max-width: 100%; image-rendering: pixelated; background: var(--night-2); border: 2px solid var(--line); display: block; }
+.proj h3 { font-family: var(--f-display); font-weight: 400; font-size: 32px; line-height: 1; margin: 0; }
+.proj p { margin: 0; color: var(--muted); font-size: 15px; }
+.proj .stack { font-family: var(--f-code); font-size: 12px; color: var(--teal); }
+
+/* contact */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; }
+.mail { font-family: var(--f-display); font-size: clamp(34px, 6vw, 64px); line-height: 1; color: var(--amber); word-break: break-all; user-select: all; }
+#copied { font-family: var(--f-label); font-size: 11px; color: var(--teal); letter-spacing: .06em; min-height: 1em; margin-top: 8px; }
+
+footer { border-top: 1px solid var(--line); padding-block: 26px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); color: var(--muted); font-size: 13px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer .px { font-family: var(--f-label); font-size: 11px; letter-spacing: .06em; }
+
+@media (max-width: 860px) {
+  .sec-head { grid-template-columns: 1fr; gap: 8px; }
+  .services { grid-template-columns: 1fr; }
+  .codegrid { grid-template-columns: 1fr; }
+  .lab { grid-template-columns: 1fr; }
+  .contact { grid-template-columns: 1fr; align-items: start; }
+}
+@media (max-width: 560px) {
+  .hrow, .hscale { grid-template-columns: 92px 1fr 50px; gap: 8px; }
+  .cells { gap: 2px; }
+  .svc { padding: 22px 18px; grid-template-columns: 40px 1fr; gap: 14px; }
+  .svc canvas { width: 40px; height: 40px; }
+  .hero-sub { max-width: 30ch; }
+}
+</style>
+
+<nav class="topnav"><div class="wrap">
+  <span class="brand">Bici y <b>Código</b></span>
+  <div class="navlinks"><a class="btn" href="#servicios">Qué hago</a><a class="btn ghost" href="#contacto">Contacto</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="scene" aria-label="Escena en pixel art: una persona trabaja con el portátil en un terrado de Barcelona al anochecer, con la Sagrada Família, la Torre Glòries y el mar al fondo."></canvas>
+  <div class="hero-text"><div class="wrap">
+    <p class="eyebrow">SAP · ABAP · RAP · Fiori · BTP</p>
+    <h1>Bici y<br><span>Código</span></h1>
+    <p class="hero-sub">Desarrollador SAP freelance en Barcelona. Construyo y mantengo aplicaciones a medida, del back-end a la pantalla, de principio a fin.</p>
+  </div></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section id="servicios">
+      <div class="sec-head"><p class="eyebrow">Servicios</p><div><h2>Del back-end ABAP a la app Fiori</h2><p class="lead">Me ocupo de la pieza entera: el modelo de datos, la lógica, el servicio OData y la pantalla que usa la gente cada día.</p></div></div>
+      <div class="services">
+        <div class="svc"><canvas width="12" height="12" data-icon="abap"></canvas><div><h3>ABAP y RAP</h3><p>Lógica de negocio, informes, BAdIs y servicios OData v4 con el modelo RAP. Código claro, con tests y fácil de mantener.</p><div class="tags"><span class="tag">ABAP Cloud</span><span class="tag">RAP</span><span class="tag">OData v4</span><span class="tag">CDS</span></div></div></div>
+        <div class="svc"><canvas width="12" height="12" data-icon="fiori"></canvas><div><h3>Apps Fiori / SAPUI5</h3><p>Aplicaciones Fiori a medida en SAPUI5 y TypeScript, con vistas XML y tarjetas, desplegadas con las Fiori tools.</p><div class="tags"><span class="tag">SAPUI5</span><span class="tag">TypeScript</span><span class="tag">Fiori elements</span></div></div></div>
+        <div class="svc"><canvas width="12" height="12" data-icon="btp"></canvas><div><h3>SAP BTP</h3><p>Cuentas Pay-As-You-Go, Business Application Studio y Cloud Connector para unir BTP con tu sistema on-premise.</p><div class="tags"><span class="tag">BTP</span><span class="tag">BAS</span><span class="tag">Cloud Connector</span></div></div></div>
+        <div class="svc"><canvas width="12" height="12" data-icon="tune"></canvas><div><h3>Evolutivos y rendimiento</h3><p>Mejoras sobre lo que ya funciona, corrección de incidencias y tiempos de respuesta medidos por transacción, registro a registro.</p><div class="tags"><span class="tag">ST05</span><span class="tag">SAT</span><span class="tag">ATC</span></div></div></div>
+      </div>
+    </section>
+
+    <section id="horario">
+      <div class="sec-head"><p class="eyebrow">Cómo trabajo</p><div><h2>En remoto, con horario flexible</h2><p class="lead">Trabajo desde Barcelona, en remoto y por proyecto. Me adapto a la franja horaria que necesite tu equipo, de buena mañana hasta la tarde.</p></div></div>
+    </section>
+
+    <section id="codigo">
+      <div class="sec-head"><p class="eyebrow">Un día normal</p><div><h2>Así se ve mi trabajo</h2></div></div>
+      <div class="codegrid">
+        <div class="term">
+          <div class="term-bar"><i></i><i></i><i></i><span>ZI_PLATE_REVIEW · behavior definition</span></div>
+<pre><span class="k">managed implementation in class</span> <span class="t">zbp_i_plate_review</span> <span class="k">unique</span>;
+<span class="k">strict</span> ( 2 );
+
+<span class="k">define behavior for</span> <span class="t">ZI_PLATE_REVIEW</span> <span class="k">alias</span> Review
+<span class="k">persistent table</span> <span class="t">zplate_review</span>
+<span class="k">lock master</span>
+<span class="k">authorization master</span> ( <span class="k">instance</span> )
+{
+  <span class="k">update</span>;
+  <span class="k">field</span> ( <span class="k">readonly</span> ) Plate, PhotoFront, PhotoBack;
+
+  <span class="k">action</span> <span class="n">approve</span> <span class="k">result</span> [1] $self;
+  <span class="k">action</span> <span class="n">reject</span>  <span class="k">parameter</span> <span class="t">zd_reject_reason</span>
+                 <span class="k">result</span> [1] $self;
+  <span class="c">" trainee reviews go on to the supervisor's queue</span>
+  <span class="k">determination</span> <span class="n">routeToSupervisor</span> <span class="k">on modify</span> { <span class="k">field</span> Status; }
+}</pre>
+        </div>
+        <div>
+          <p><b>Una app de revisión de matrículas</b>, de principio a fin: una tabla Z, el modelo RAP con sus acciones, el servicio OData v4 y una app Fiori con las fotos delantera y trasera para aprobar o rechazar.</p>
+          <p>Tres perfiles (aprendiz, revisor y supervisor) con colas distintas, y la atención puesta en lo que cuenta en el día a día: lo que tarda cada registro.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="laboratorio">
+      <div class="sec-head"><p class="eyebrow">Laboratorio</p><div><h2>Proyectos en pixel art</h2><p class="lead">Fuera de SAP me gusta construir cosas pequeñas y cuidadas. Las tres funcionan en el navegador.</p></div></div>
+      <div class="lab">
+        <article class="proj"><canvas data-demo="rebote" width="128" height="72"></canvas><h3>Rebote</h3><p>Una pelota con física de goma: se aplasta contra la pared, tiembla al salir y suelta polvo de píxeles. Si sacudes el móvil, sale disparada.</p><span class="stack">TypeScript · PWA · Kotlin live wallpaper</span></article>
+        <article class="proj"><canvas data-demo="sants" width="128" height="72"></canvas><h3>Sants en Píxeles</h3><p>Paseo isométrico por las calles reales de Sants, con 3.458 edificios de OpenStreetMap. Haces clic y el muñeco va andando.</p><span class="stack">Canvas · A* · OpenStreetMap</span></article>
+        <article class="proj"><canvas data-demo="bici" width="128" height="72"></canvas><h3>BiciRuta BCN</h3><p>Rutas en bici por toda Barcelona calculadas en el propio navegador, dando prioridad al carril bici. Cada ruta tarda milisegundos.</p><span class="stack">Grafo de 100.000 tramos · búsqueda de direcciones</span></article>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="sec-head"><p class="eyebrow">Contacto</p><div><h2>¿Tienes un proyecto SAP?</h2><p class="lead">Cuéntame qué necesitas: un desarrollo nuevo, una app Fiori, dar el salto a BTP o poner al día lo que ya tienes.</p></div></div>
+      <div class="contact">
+        <div><div class="mail" id="mail">dhmartinez@gmail.com</div><div id="copied" aria-live="polite"></div></div>
+        <div class="cta" style="margin:0"><button class="btn" type="button" id="copy">Copiar email</button><a class="btn ghost" href="mailto:dhmartinez@gmail.com">Escribir</a></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© Bici y Código · Barcelona</span><span class="px">Fuera del código: gravel por Collserola</span></div></footer>
+
+<script>
+(() => {
+'use strict';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// =====================================================================
+//  HERO SCENE: a Barcelona rooftop (terrat) at the blue hour
+// =====================================================================
+const P = {
+  sky: ['#11152b', '#1d1f42', '#2c2752', '#5d3b6f', '#a5577a', '#e9a07c'],
+  star: '#f2eadb', star2: '#8f8bb0', moon: '#f2eadb', moonDark: '#1d1f42',
+  hill: '#251f45', hill2: '#2e2650', sea: '#1b2448', sea2: '#26305a', glint: '#f3c56c',
+  bld: ['#1b1a35', '#211f3e', '#191831'], bldEdge: '#2a2850', sagrada: '#2a2648', sagrada2: '#332e55',
+  win: '#f3c56c', win2: '#d98f5c', winOff: '#2a2850',
+  glories: ['#5aa9e6', '#e07a7a', '#7fd1b9', '#c9a0ff'],
+  wall: '#6a3530', wall2: '#82443b', coping: '#b0705c', hole: '#2a1716',
+  floor: '#7c3b2d', floorLine: '#61291f', floorHi: '#8c4636',
+  tank: '#6e7487', tank2: '#525869', metal: '#9aa0b4',
+  cloth: ['#e9a07c', '#6fc2c0', '#f2eadb', '#c46a8a'],
+  ink: '#0c0b16', skin: '#e2a982', skin2: '#c2865f', hair: '#2e2018', jacket: '#3f6f78', jacket2: '#2f5560',
+  pants: '#2b3455', shoe: '#15131d', chair: '#a07a52', laptop: '#8a90a6', screen: '#bff0ef', glow: '#6fc2c0',
+  bike: '#f5c542', tyre: '#141220', red: '#ff5a5a',
+};
+const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const bayer = (x, y) => (B4[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
+let seed = 7;
+const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+const scene = document.getElementById('scene');
+const sc = scene.getContext('2d');
+const bg = document.createElement('canvas'), bgc = bg.getContext('2d');
+let W = 0, H = 160, S = 3;
+const HOR = 104, BASE = 122;           // sea horizon, foot of the city
+let stars = [], wins = [], glories = null, lamp = null, diego = 0, bikeX = 0, tankX = 0, line = null, sea0 = 0, crane = null, tower = null;
+
+function px(c, x, y, col) { c.fillStyle = col; c.fillRect(x, y, 1, 1); }
+function rect(c, x, y, w, h, col) { c.fillStyle = col; c.fillRect(x | 0, y | 0, w | 0, h | 0); }
+
+function layout() {
+  const cw = scene.parentElement.clientWidth;
+  S = Math.max(2, Math.round(cw / 330));
+  W = Math.ceil(cw / S);
+  H = cw < 600 ? 190 : 160;
+  scene.width = W; scene.height = H;
+  scene.style.height = H * S + 'px';
+  bg.width = W; bg.height = H;
+  buildBackground();
+}
+
+function buildBackground() {
+  seed = 11;
+  const c = bgc, top = H - 160;          // extra sky on phones goes on top
+  const hor = HOR + top, base = BASE + top;
+  // sky: dithered bands
+  for (let y = 0; y < hor; y++) {
+    const t = Math.pow(Math.max(0, (y - top * 0.2)) / (hor - top * 0.2), 1.35) * (P.sky.length - 1);
+    const i = Math.min(P.sky.length - 2, Math.floor(t)), f = t - i;
+    for (let x = 0; x < W; x++) px(c, x, y, f > bayer(x, y) ? P.sky[i + 1] : P.sky[i]);
+  }
+  // moon (crescent)
+  const mx = Math.round(W * 0.8), my = 26 + top * 0.5;
+  for (let y = -7; y <= 7; y++) for (let x = -7; x <= 7; x++) {
+    if (x * x + y * y <= 42 && (x - 3) * (x - 3) + (y + 1) * (y + 1) > 30) px(c, mx + x, my + y, P.moon);
+  }
+  stars = [];
+  for (let i = 0; i < W * 0.35; i++) { const x = Math.floor(rnd() * W), y = Math.floor(rnd() * (hor * 0.55)); if (Math.hypot(x - mx, y - my) > 12) stars.push({ x, y, p: rnd() * 6.28, s: 0.6 + rnd() * 1.6 }); }
+  // Collserola hills on the left with the Collserola tower
+  for (let x = 0; x < W * 0.62; x++) {
+    const h = 16 + Math.sin(x / 23) * 5 + Math.sin(x / 9 + 1) * 2 - x / (W * 0.62) * 14;
+    for (let y = Math.round(hor - h); y < base; y++) px(c, x, y, y % 2 && x % 2 ? P.hill2 : P.hill);
+  }
+  const tx = Math.round(W * 0.18), ty = Math.round(hor - 20 - Math.sin(tx / 23) * 5);
+  rect(c, tx, ty - 22, 1, 22, P.star2); rect(c, tx - 2, ty - 12, 5, 2, P.star2);
+  tower = { x: tx, y: ty - 23 };
+  // sea on the right
+  sea0 = Math.round(W * 0.6);
+  for (let y = hor; y < base; y++) for (let x = sea0; x < W; x++) px(c, x, y, (y + x * 0.3) % 5 < 1 ? P.sea2 : P.sea);
+  // city blocks
+  wins = [];
+  let x = -2;
+  while (x < W) {
+    const w = 6 + Math.floor(rnd() * 10);
+    const nearSea = x > sea0 + 6;
+    const h = nearSea ? 6 + rnd() * 8 : 10 + rnd() * 18;
+    const col = P.bld[Math.floor(rnd() * 3)];
+    const y0 = Math.round(base - h);
+    rect(c, x, y0, w, base - y0, col); rect(c, x, y0, w, 1, P.bldEdge);
+    for (let wy = y0 + 2; wy < base - 2; wy += 3) for (let wx = x + 1; wx < x + w - 1; wx += 2) {
+      const on = rnd() < 0.28;
+      wins.push({ x: wx, y: wy, on, t: rnd() * 20 });
+      px(c, wx, wy, on ? (rnd() < 0.7 ? P.win : P.win2) : P.winOff);
+    }
+    x += w + (rnd() < 0.3 ? 1 : 0);
+  }
+  // Sagrada Família, with its crane
+  const sx = Math.round(W * 0.38);
+  rect(c, sx - 12, base - 30, 25, 30, P.sagrada);
+  const spires = [[-11, 44], [-8, 48], [-4, 52], [-1, 58], [2, 62], [5, 56], [9, 50], [12, 46]];
+  for (const [dx, hgt] of spires) {
+    for (let k = 0; k < hgt; k++) { const yy = base - 30 - k + 30 - 0; const wdt = k > hgt - 6 ? 1 : 2; rect(c, sx + dx, base - k, wdt, 1, k % 6 === 0 ? P.sagrada2 : P.sagrada); void yy; }
+    px(c, sx + dx, base - hgt - 1, P.sagrada2);
+  }
+  rect(c, sx + 1, base - 70, 3, 8, P.sagrada); rect(c, sx + 2, base - 74, 1, 4, P.cream || '#f2eadb'); rect(c, sx + 1, base - 73, 3, 1, '#f2eadb');
+  const cx0 = sx + 20; rect(c, cx0, base - 74, 1, 74, P.metal); rect(c, cx0 - 16, base - 74, 30, 1, P.metal); rect(c, cx0 + 10, base - 73, 3, 2, P.metal);
+  crane = { x: cx0 - 16, y: base - 75 };
+  // Torre Glòries
+  const gx = Math.round(W * 0.6) - 4;
+  for (let k = 0; k < 58; k++) { const r = k > 50 ? Math.round(Math.sqrt(Math.max(0, 64 - (k - 50) * (k - 50) * 1.2))) : 8; rect(c, gx + 8 - r, base - k, r * 2, 1, '#202a4a'); }
+  glories = { x: gx, y: base - 58 };
+  // Hotel W, the sail by the sea
+  const hx = W - Math.max(14, Math.round(W * 0.06));
+  for (let k = 0; k < 30; k++) rect(c, hx, base - k, Math.max(1, Math.round(7 - k * k / 140)), 1, '#2a3258');
+
+  // ---- the terrat (foreground)
+  const wallY = base - 6;
+  rect(c, 0, wallY, W, 10, P.wall); rect(c, 0, wallY, W, 1, P.coping); rect(c, 0, wallY + 1, W, 1, P.wall2);
+  for (let xx = 2; xx < W; xx += 4) { px(c, xx, wallY + 4, P.hole); px(c, xx + 1, wallY + 4, P.hole); px(c, xx, wallY + 5, P.hole); px(c, xx + 1, wallY + 5, P.hole); }
+  for (let y = wallY + 10; y < H; y++) for (let xx = 0; xx < W; xx++) {
+    const ty2 = y - (wallY + 10);
+    const line2 = ty2 % 6 === 0 || (xx + (Math.floor(ty2 / 6) % 2) * 3) % 6 === 0;
+    px(c, xx, y, line2 ? P.floorLine : ((xx + y) % 7 === 0 ? P.floorHi : P.floor));
+  }
+  // water tank with an old TV antenna
+  tankX = Math.round(W * 0.09);
+  rect(c, tankX, wallY - 16, 16, 22, P.tank); rect(c, tankX, wallY - 16, 16, 2, P.metal); rect(c, tankX + 12, wallY - 14, 3, 20, P.tank2);
+  rect(c, tankX + 7, wallY - 34, 1, 18, P.metal); rect(c, tankX + 2, wallY - 30, 11, 1, P.metal); rect(c, tankX + 4, wallY - 26, 7, 1, P.metal);
+  // clothes line posts
+  line = { x0: tankX + 18, x1: Math.round(W * 0.3), y: wallY - 18 };
+  rect(c, line.x0, line.y, 1, 24, P.metal); rect(c, line.x1, line.y, 1, 24, P.metal);
+  // the gravel bike against the wall
+  bikeX = Math.round(W * 0.8);
+  drawBike(c, bikeX, wallY + 13);
+  diego = Math.round(W * 0.53);
+  lamp = { x: diego + 15, y: wallY + 4 };
+}
+
+function drawBike(c, x, y) {
+  const wheel = (cx) => { for (let a = 0; a < 64; a++) { const t = a / 64 * 6.283; px(c, Math.round(cx + Math.cos(t) * 6), Math.round(y + Math.sin(t) * 6), P.tyre); } px(c, cx, y, P.metal); };
+  wheel(x); wheel(x + 17);
+  const ln = (x0, y0, x1, y1, col) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let i = 0; i <= n; i++) px(c, Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), col); };
+  ln(x, y, x + 6, y - 7, P.bike); ln(x + 6, y - 7, x + 14, y - 7, P.bike); ln(x + 14, y - 7, x + 17, y, P.bike); ln(x + 8, y, x + 6, y - 7, P.bike); ln(x + 8, y, x + 14, y - 7, P.bike); ln(x, y, x + 8, y, P.bike);
+  ln(x + 6, y - 7, x + 5, y - 10, P.metal); rect(c, x + 3, y - 10, 4, 1, P.ink);
+  ln(x + 14, y - 7, x + 15, y - 10, P.metal); rect(c, x + 15, y - 10, 2, 1, P.metal); px(c, x + 17, y - 9, P.metal);
+}
+
+// Diego, seated on a folding chair with the laptop
+function drawDiego(c, x, y, t) {
+  const g = []; const put = (dx, dy, col) => g.push([dx, dy, col]);
+  const r = (x0, y0, x1, y1, col) => { for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) put(xx, yy, col); };
+  r(2, 13, 2, 18, P.chair); r(8, 13, 8, 18, P.chair); r(1, 12, 9, 12, P.chair); r(1, 6, 1, 12, P.chair);
+  r(3, 10, 10, 11, P.pants); r(10, 12, 11, 16, P.pants); r(10, 17, 13, 17, P.shoe);
+  r(3, 5, 7, 10, P.jacket); r(3, 5, 3, 10, P.jacket2);
+  const type = Math.floor(t * 6) % 2;
+  r(6, 7, 9, 8, P.jacket2); put(10, 8 - type, P.skin);
+  r(3, 0, 7, 1, P.hair); r(3, 2, 4, 3, P.hair); r(5, 2, 7, 4, P.skin); put(6, 2, P.ink); put(8, 3, P.skin); r(4, 4, 4, 4, P.skin2);
+  r(9, 9, 14, 9, P.laptop); for (let k = 0; k < 5; k++) put(14 - Math.floor(k / 2), 8 - k, P.laptop);
+  // outline
+  const set = new Map(g.map(([a, b, col]) => [a + ',' + b, col]));
+  for (const [a, b] of g) for (const [da, db] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = (a + da) + ',' + (b + db); if (!set.has(k)) px(c, x + a + da, y + b + db, P.ink); }
+  for (const [a, b, col] of g) px(c, x + a, y + b, col);
+  // screen light on his face
+  px(c, x + 7, y + 3, '#f5c9a6'); px(c, x + 7, y + 4, '#f5c9a6');
+}
+
+let last = 0;
+function frame(now) {
+  const t = now / 1000;
+  sc.drawImage(bg, 0, 0);
+  const top = H - 160, hor = HOR + top, base = BASE + top, wallY = base - 6;
+  // twinkling stars
+  for (const s of stars) { const v = Math.sin(t * s.s + s.p); if (v > -0.2) px(sc, s.x, s.y, v > 0.75 ? P.star : P.star2); }
+  // sea glint under the moon
+  const mx = Math.round(W * 0.8);
+  for (let y = hor + 1; y < base - 4; y += 2) { const w = 2 + Math.round(Math.sin(t * 2 + y) * 1.5 + (y - hor) * 0.25); const ox = Math.round(Math.sin(t * 1.3 + y * 0.7) * 2); if (mx - w + ox > sea0) rect(sc, mx - w + ox, y, w * 2, 1, (y + Math.floor(t * 3)) % 4 ? P.glint : '#f2eadb'); }
+  // windows switching on and off
+  if (!reduce) for (const w of wins) { w.t -= 1 / 60; if (w.t < 0) { w.t = 6 + Math.random() * 30; if (Math.random() < 0.08) { w.on = !w.on; } } }
+  for (const w of wins) if (w.on) px(sc, w.x, w.y, (w.x + w.y) % 5 ? P.win : P.win2);
+  // Torre Glòries LED skin
+  if (glories) for (let k = 0; k < 18; k++) { const yy = glories.y + 8 + k * 2.6; const xx = glories.x + 2 + ((k * 5 + Math.floor(t * 2)) % 12); px(sc, Math.round(xx), Math.round(yy), P.glories[(k + Math.floor(t)) % 4]); }
+  // blinking aircraft lights on the crane and the tower
+  if (Math.floor(t * 1.2) % 2) { px(sc, crane.x, crane.y, P.red); px(sc, tower.x, tower.y, P.red); }
+  // a plane crossing the sky
+  const pxp = ((t * 6) % (W + 60)) - 30, pyp = 18 + top * 0.3 + Math.sin(t / 7) * 2;
+  if (pxp > 0 && pxp < W) { rect(sc, pxp, pyp, 3, 1, P.star2); if (Math.floor(t * 3) % 2) px(sc, Math.round(pxp + 3), Math.round(pyp), P.red); }
+  // laundry swaying
+  const sway = Math.round(Math.sin(t * 1.6));
+  for (let x = line.x0; x <= line.x1; x++) px(sc, x, line.y + Math.round(Math.sin((x - line.x0) / (line.x1 - line.x0) * 3.14) * 2), P.metal);
+  const n = Math.max(2, Math.floor((line.x1 - line.x0) / 11));
+  for (let i = 0; i < n; i++) {
+    const cx = line.x0 + 5 + i * Math.floor((line.x1 - line.x0 - 6) / n), cy = line.y + 2 + Math.round(Math.sin((cx - line.x0) / (line.x1 - line.x0) * 3.14) * 2);
+    const col = P.cloth[i % 4];
+    if (i % 2) { rect(sc, cx - 3 + sway, cy, 7, 2, col); rect(sc, cx - 2 + sway, cy + 2, 5, 5, col); }
+    else { rect(sc, cx - 2 + sway, cy, 5, 7, col); rect(sc, cx - 2 + sway, cy + 7, 2, 2, col); rect(sc, cx + 1 + sway, cy + 7, 2, 2, col); }
+  }
+  // laptop glow pool on the floor
+  for (let y = 0; y < 6; y++) for (let x = -10; x <= 10; x++) if ((x * x) / 100 + (y * y) / 30 < 1 && bayer(x + 64, y + 64) < 0.35) px(sc, diego + 12 + x, wallY + 24 + y, P.floorHi);
+  drawDiego(sc, diego, wallY + 6, reduce ? 0 : t);
+  // tiny code on the screen
+  for (let k = 0; k < 4; k++) if ((k + Math.floor(t * 4)) % 5) px(sc, diego + 13 - Math.floor(k / 2), wallY + 6 + 7 - k, P.screen);
+  if (!reduce) requestAnimationFrame(frame);
+}
+
+// =====================================================================
+//  SERVICE ICONS (12x12 pixel drawings)
+// =====================================================================
+const ICONS = {
+  abap: ['............', '.aaaa..bbbb.', '.a.......b..', '.a.ccc...b..', '.a.c.....b..', '.a.ccc...b..', '.a.....c.b..', '.a.....c.b..', '.a...ccc.b..', '.a.......b..', '.aaaa..bbbb.', '............'],
+  fiori: ['............', '.aaaaaaaaaa.', '.a........a.', '.a.bb.cccca.', '.a.bb.....a.', '.a....cc..a.', '.a.bb.....a.', '.a.bb.ccc.a.', '.a........a.', '.aaaaaaaaaa.', '....a..a....', '...aaaaaa...'],
+  btp: ['............', '....bbbb....', '..bbbbbbbb..', '.bbbbbbbbbb.', '.bbbbbbbbbb.', '..bbbbbbbb..', '......a.....', '......a.....', '...aaaaaaa..', '...a.....a..', '..ccc...ccc.', '..ccc...ccc.'],
+  tune: ['............', '..a.....a...', '..a.....a...', '.bbb....a...', '..a....bbb..', '..a.....a...', '..a.....a...', '..a..c..a...', '..a.ccc.a...', '..a..c..a...', '..a.....a...', '............'],
+};
+const ICOL = { a: '#f2eadb', b: '#f3c56c', c: '#6fc2c0' };
+document.querySelectorAll('canvas[data-icon]').forEach(cv => {
+  const g = cv.getContext('2d'), map = ICONS[cv.dataset.icon];
+  map.forEach((row, y) => [...row].forEach((ch, x) => { if (ICOL[ch]) { g.fillStyle = ICOL[ch]; g.fillRect(x, y, 1, 1); } }));
+});
+
+// =====================================================================
+//  WORKING HOURS: Barcelona, Tel Aviv, New York (DST aware)
+// =====================================================================
+function offsetMin(tz, d) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(d).map(x => [x.type, x.value]));
+  return (Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - Math.floor(d.getTime() / 60000) * 60000) / 60000;
+}
+const CITIES = [
+  { name: 'Barcelona', note: 'Yo', tz: 'Europe/Madrid', me: true },
+  { name: 'Tel Aviv', note: 'Israel', tz: 'Asia/Jerusalem' },
+  { name: 'Nueva York', note: 'EE. UU., costa este', tz: 'America/New_York' },
+];
+function renderHours() {
+  const now = new Date(), bcn = offsetMin('Europe/Madrid', now);
+  const host = document.getElementById('hours'); host.innerHTML = '';
+  const bcnHour = ((now.getUTCHours() * 60 + now.getUTCMinutes() + bcn) / 60 + 24) % 24;
+  const mine = h => h >= 9 && h < 18;
+  for (const c of CITIES) {
+    const shift = (offsetMin(c.tz, now) - bcn) / 60;
+    const row = document.createElement('div'); row.className = 'hrow';
+    const nm = document.createElement('div'); nm.className = 'hname'; nm.textContent = c.name; const sm = document.createElement('small'); sm.textContent = c.note; nm.appendChild(sm);
+    const cells = document.createElement('div'); cells.className = 'cells';
+    for (let h = 0; h < 24; h++) {
+      const local = ((h + shift) % 24 + 24) % 24;
+      const i = document.createElement('i');
+      if (local >= 9 && local < 18) { i.className = 'on' + (c.me ? ' me' : mine(h) ? ' both' : ''); }
+      cells.appendChild(i);
+    }
+    const mark = document.createElement('span'); mark.className = 'now'; mark.style.left = (bcnHour / 24 * 100) + '%'; cells.appendChild(mark);
+    const tm = document.createElement('div'); tm.className = 'htime';
+    tm.textContent = new Intl.DateTimeFormat('es-ES', { timeZone: c.tz, hour: '2-digit', minute: '2-digit' }).format(now);
+    row.append(nm, cells, tm); host.appendChild(row);
+  }
+  const sc2 = document.createElement('div'); sc2.className = 'hscale';
+  sc2.innerHTML = '<span></span><div><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div><span></span>';
+  host.appendChild(sc2);
+}
+/* working-hours widget removed (no client locations shown) */
+
+// =====================================================================
+//  LAB DEMOS (128x72 each)
+// =====================================================================
+const demos = [...document.querySelectorAll('canvas[data-demo]')].map(cv => ({ cv, g: cv.getContext('2d'), kind: cv.dataset.demo, st: {} }));
+function demoFrame(t) {
+  for (const d of demos) {
+    const g = d.g, k = d.kind;
+    g.fillStyle = '#181c38'; g.fillRect(0, 0, 128, 72);
+    if (k === 'rebote') {
+      const s = d.st; if (!s.x) Object.assign(s, { x: 40, y: 30, vx: 46, vy: 33, sq: 0, ax: 0, dust: [] });
+      const dt = 1 / 60;
+      s.x += s.vx * dt; s.y += s.vy * dt; s.sq *= 0.86;
+      const hit = (nx) => { s.sq = 1; s.ax = nx; for (let i = 0; i < 5; i++) s.dust.push({ x: s.x, y: s.y, vx: (Math.random() - 0.5) * 30 + (nx ? -Math.sign(s.vx) * 15 : 0), vy: (Math.random() - 0.5) * 30, l: 0.5 }); };
+      if (s.x < 4) { s.x = 4; s.vx = Math.abs(s.vx); hit(1); } if (s.x > 124) { s.x = 124; s.vx = -Math.abs(s.vx); hit(1); }
+      if (s.y < 4) { s.y = 4; s.vy = Math.abs(s.vy); hit(0); } if (s.y > 68) { s.y = 68; s.vy = -Math.abs(s.vy); hit(0); }
+      for (const m of s.dust) { m.x += m.vx * dt; m.y += m.vy * dt; m.l -= dt; g.fillStyle = m.l > 0.33 ? '#f2eadb' : '#6c6f93'; if (m.l > 0) g.fillRect(m.x | 0, m.y | 0, 1, 1); }
+      s.dust = s.dust.filter(m => m.l > 0);
+      const rx = 3.5 * (s.ax ? 1 - s.sq * 0.4 : 1 + s.sq * 0.3), ry = 3.5 * (s.ax ? 1 + s.sq * 0.3 : 1 - s.sq * 0.4);
+      g.fillStyle = '#f2eadb';
+      for (let y = -5; y <= 5; y++) for (let x = -5; x <= 5; x++) if ((x * x) / (rx * rx) + (y * y) / (ry * ry) <= 1) g.fillRect(Math.round(s.x) + x, Math.round(s.y) + y, 1, 1);
+    } else if (k === 'sants') {
+      // little isometric blocks and a walker going round them
+      const iso = (x, y, z) => [64 + (x - y) * 6, 24 + (x + y) * 3 - z];
+      const blocks = [[0, 0, 10], [2, -1, 14], [-2, 1, 8], [1, 2, 12], [-1, -2, 16], [3, 2, 9]];
+      blocks.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]));
+      for (const [bx, by, h] of blocks) {
+        const [x0, y0] = iso(bx, by, 0);
+        g.fillStyle = '#c4a36d'; g.beginPath(); g.moveTo(x0 - 6, y0 + 3); g.lineTo(x0, y0 + 6); g.lineTo(x0, y0 + 6 - h); g.lineTo(x0 - 6, y0 + 3 - h); g.fill();
+        g.fillStyle = '#94784e'; g.beginPath(); g.moveTo(x0, y0 + 6); g.lineTo(x0 + 6, y0 + 3); g.lineTo(x0 + 6, y0 + 3 - h); g.lineTo(x0, y0 + 6 - h); g.fill();
+        g.fillStyle = '#b9a68a'; g.beginPath(); g.moveTo(x0, y0 - h); g.lineTo(x0 + 6, y0 + 3 - h); g.lineTo(x0, y0 + 6 - h); g.lineTo(x0 - 6, y0 + 3 - h); g.fill();
+      }
+      const a = t * 0.6, wx = Math.cos(a) * 3.6, wy = Math.sin(a) * 3.6, [hx, hy] = iso(wx + 0.5, wy + 0.5, 0);
+      g.fillStyle = '#0c0b16'; g.fillRect(hx - 2, hy - 7, 5, 9);
+      g.fillStyle = '#6f7f2c'; g.fillRect(hx - 1, hy - 4, 3, 3); g.fillStyle = '#e2a982'; g.fillRect(hx - 1, hy - 6, 3, 2); g.fillStyle = '#2e3b5a'; g.fillRect(hx - 1, hy - 1, 3, 2);
+    } else {
+      // street grid with a route drawing itself
+      g.fillStyle = '#232850';
+      for (let x = 4; x < 128; x += 12) g.fillRect(x, 0, 2, 72);
+      for (let y = 6; y < 72; y += 12) g.fillRect(0, y, 128, 2);
+      g.fillStyle = '#2a9d5c'; g.fillRect(40, 0, 2, 72); g.fillRect(0, 30, 128, 2); g.fillRect(88, 0, 2, 72);
+      const path = [[16, 66], [16, 42], [40, 42], [40, 30], [88, 30], [88, 18], [112, 18], [112, 6]];
+      let L = 0; const seg = []; for (let i = 1; i < path.length; i++) { const l = Math.abs(path[i][0] - path[i - 1][0]) + Math.abs(path[i][1] - path[i - 1][1]); seg.push(l); L += l; }
+      let left = ((t * 40) % (L + 40));
+      g.fillStyle = '#6d9bff';
+      for (let i = 1; i < path.length && left > 0; i++) {
+        const [x0, y0] = path[i - 1], [x1, y1] = path[i], l = Math.min(left, seg[i - 1]), f = l / seg[i - 1];
+        const xe = x0 + (x1 - x0) * f, ye = y0 + (y1 - y0) * f;
+        g.fillRect(Math.min(x0, xe), Math.min(y0, ye), Math.abs(xe - x0) + 2, Math.abs(ye - y0) + 2);
+        left -= seg[i - 1];
+      }
+      g.fillStyle = '#2fa765'; g.fillRect(14, 64, 6, 6); g.fillStyle = '#ec4b40'; g.fillRect(110, 4, 6, 6);
+    }
+  }
+  if (!reduce) requestAnimationFrame(demoFrame);
+}
+
+// =====================================================================
+//  CONTACT
+// =====================================================================
+document.getElementById('copy').addEventListener('click', () => {
+  const out = document.getElementById('copied'), addr = document.getElementById('mail').textContent;
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); out.textContent = 'Seleccionado: pulsa Ctrl+C o Cmd+C'; };
+  try { navigator.clipboard.writeText(addr).then(() => { out.textContent = 'Email copiado'; }, fallback); } catch (e) { fallback(); }
+});
+
+layout();
+new ResizeObserver(() => { const w = scene.parentElement.clientWidth; if (Math.ceil(w / S) !== W) layout(); }).observe(scene.parentElement);
+requestAnimationFrame(frame);
+requestAnimationFrame(demoFrame);
+})();
+</script>
